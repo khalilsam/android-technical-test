@@ -1,3 +1,23 @@
 <resources>
-    <string name="app_name">Android RecruitmentTest App</string>
+    <string name="app_name">Albums</string>
+    <string name="albums_screen_title">Albums</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="album_badge">Album #%1$d</string>
+    <string name="track_badge">Track #%1$d</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="navigate_back">Back</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Retry</string>
+    <string name="error_loading_albums">Unable to load albums. Please check your connection and try again.</string>
+    <string name="error_refresh_offline">Refresh failed — showing saved offline data.</string>
+    <string name="empty_albums_title">No albums available</string>
+    <string name="empty_favorites_title">No favorites yet</string>
+    <string name="empty_favorites_subtitle">Tap the heart on any item to save it here for quick access.</string>
+    <string name="detail_screen_title">Album details</string>
+    <string name="detail_album_label">Album</string>
+    <string name="detail_track_label">Track</string>
+    <string name="detail_not_found">This item could not be found.</string>
+    <string name="album_cover_description">Cover image for %1$s</string>
 </resources>
