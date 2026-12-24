@@ -1,44 +1,29 @@
 package fr.leboncoin.androidrecruitmenttestapp
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.lifecycle.ViewModelProvider
+import androidx.compose.foundation.isSystemInDarkTheme
 import com.adevinta.spark.SparkTheme
-import fr.leboncoin.androidrecruitmenttestapp.di.AppDependenciesProvider
-import fr.leboncoin.androidrecruitmenttestapp.ui.AlbumsScreen
+import com.adevinta.spark.tokens.darkSparkColors
+import com.adevinta.spark.tokens.lightSparkColors
+import fr.leboncoin.androidrecruitmenttestapp.navigation.AppNavHost
 import fr.leboncoin.androidrecruitmenttestapp.utils.AnalyticsHelper
+import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
 
-    private val viewModel: AlbumsViewModel by lazy {
-        val dependencies = (application as AppDependenciesProvider).dependencies
-        val factory = AlbumsViewModel.Factory(dependencies.dataDependencies.albumsRepository)
-        ViewModelProvider(this, factory)[AlbumsViewModel::class.java]
-    }
-
-    private val analyticsHelper: AnalyticsHelper by lazy {
-        val dependencies = (application as AppDependenciesProvider).dependencies
-        dependencies.analyticsHelper
-    }
+    private val analyticsHelper: AnalyticsHelper by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        analyticsHelper.initialize(this)
-
         setContent {
-            SparkTheme {
-                AlbumsScreen(
-                    viewModel = viewModel,
-                    onItemSelected = {
-                        analyticsHelper.trackSelection(it.id.toString())
-                        startActivity(Intent(this, DetailsActivity::class.java))
-                    }
-                )
+            val colors = if (isSystemInDarkTheme()) darkSparkColors() else lightSparkColors()
+            SparkTheme(colors = colors) {
+                AppNavHost(analyticsHelper = analyticsHelper)
             }
         }
     }
